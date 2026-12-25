@@ -9,6 +9,9 @@ import { gsap, ScrollTrigger, SplitText, useGSAP } from "@/lib/gsap";
  *   data-parallax  picture drifts inside its frame
  *   data-stagger   direct children arrive in sequence
  *   data-rule      hairline draws from the left
+ *   data-cards     pictures open one after another, captions follow
+ *   data-open      picture widens to the full screen as it arrives
+ *   data-count     number counts up once
  * Mounted from app/template.tsx, so everything is created and reverted per navigation.
  */
 export function PageMotion({ children }: { children: ReactNode }) {
@@ -49,6 +52,26 @@ export function PageMotion({ children }: { children: ReactNode }) {
 
         all("[data-rule]").filter(offscreen).forEach((el) => {
           gsap.from(el, { scaleX: 0, transformOrigin: "0 50%", duration: 1.2, ease: "expo.out", scrollTrigger: once(el, "top 94%") });
+        });
+
+        all("[data-cards]").forEach((list) => {
+          Array.from(list.children).filter(offscreen).forEach((card, i) => {
+            const pic = card.querySelector("[data-pic]");
+            const tl = gsap.timeline({ scrollTrigger: once(card, "top 88%"), delay: wide ? (i % 3) * 0.09 : 0 });
+            if (pic) tl.from(pic, { clipPath: "inset(0% 0% 100% 0%)", duration: 1.2, ease: "expo.inOut", clearProps: "clipPath" }).from(pic.firstElementChild, { scale: 1.18, duration: 1.5, ease: "expo.out", clearProps: "transform" }, 0.2);
+            tl.from(card.querySelectorAll("[data-cap]"), { y: 22, opacity: 0, duration: 0.8, ease: "power3.out", clearProps: "transform,opacity" }, pic ? 0.65 : 0);
+          });
+        });
+
+        if (wide) all("[data-open]").forEach((el) => {
+          gsap.fromTo(el, { clipPath: "inset(12% 9% 0% 9%)" }, { clipPath: "inset(0% 0% 0% 0%)", ease: "none", scrollTrigger: { trigger: el.parentElement, start: "top 95%", end: "top 25%", scrub: true } });
+        });
+
+        all("[data-count]").filter(offscreen).forEach((el) => {
+          const n = Number(el.dataset.count);
+          const o = { v: 0 };
+          el.textContent = "0";
+          gsap.to(o, { v: n, duration: 1.6, ease: "power2.out", scrollTrigger: once(el), onUpdate: () => { el.textContent = String(Math.round(o.v)); } });
         });
 
         const far = scope.current.querySelector<HTMLElement>("[data-far]");

@@ -9,6 +9,21 @@ export const PHOTO_TYPES = ["image/jpeg", "image/png", "image/webp", "image/heic
 
 export const fields = ["name", "email", "phone", "postcode", "property", "service", "trees", "height", "description", "contact"] as const;
 export type Field = (typeof fields)[number];
+/** The questions asked on each step of the form. Photographs and the review have none that are required. */
+export const steps: { title: string; short: string; fields: readonly Field[] }[] = [
+  { title: "What do you need?", short: "Service", fields: ["service"] },
+  { title: "The tree and the property", short: "Details", fields: ["postcode", "property", "trees", "height", "description"] },
+  { title: "How do we reach you?", short: "Contact", fields: ["name", "email", "phone", "contact"] },
+  { title: "Add photographs", short: "Photos", fields: [] },
+  { title: "Check and send", short: "Review", fields: [] },
+];
+export const labels: Record<Field, string> = {
+  name: "Full name", email: "Email", phone: "Phone", postcode: "Postcode", property: "Property type", service: "Service",
+  trees: "Number of trees", height: "Approximate tree height", description: "Description of the work", contact: "Preferred contact method",
+};
+/** Offered as large choices. Every other service sits in the list below them. */
+export const mainServices = ["Tree Removal", "Tree Surgery", "Crown Reduction", "Stump Grinding", "Hedge Cutting", "Emergency Tree Work"];
+
 export type Errors = Partial<Record<Field | "photos", string>>;
 
 const POSTCODE = /^([A-Z]{1,2}\d[A-Z\d]?) ?\d[A-Z]{2}$/i;

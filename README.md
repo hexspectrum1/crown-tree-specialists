@@ -13,18 +13,32 @@ npm run build && npm start
 | What | File |
 |---|---|
 | Company name, phone, email, hours, areas, social links | `lib/site.ts` |
-| Prices, FAQ, process, sample projects and reviews | `lib/content.ts` |
+| Prices, FAQ, process, sample reviews | `lib/content.ts` |
 | Service pages | `lib/services.ts` |
+| Sample projects and their detail pages | `lib/projects.ts` |
 | Photographs and alt text | `lib/photos.ts` (sources in `CREDITS.md`) |
 | Colours and type | `app/globals.css` |
 
 ## Before launch
 
-1. Copy `.env.example` to `.env.local`. Set `NEXT_PUBLIC_SITE_URL`, then **one** quote delivery option: Resend email or a webhook. Until then the form tells visitors nothing was sent.
+1. Copy `.env.example` to `.env.local`. Set `NEXT_PUBLIC_SITE_URL`, then a quote delivery option: Resend email, a webhook or a CRM. Until then the form saves a demo enquiry in the browser and says nothing was sent.
 2. Replace the placeholder contact details, sample projects, sample reviews and demonstration prices.
 3. Point the social links at real profiles.
 4. Have the privacy policy and terms reviewed.
 5. Add rate limiting for `/api/quote` at your host.
+
+## The demo dashboard
+
+`/admin` manages leads, services, projects, testimonials, pricing, settings, a CRM plan and sample analytics. It is an **interactive demonstration**: data is fictional, changes stay in one browser (`localStorage`), and there is no sign-in. It is marked `noindex`.
+
+[docs/PRODUCTION.md](docs/PRODUCTION.md) lists what is real, what is simulated, and how to connect a database, sign-in, CRM and analytics.
+
+| Part | Where |
+|---|---|
+| Storage interface to replace with an API | `lib/demo/store.ts` |
+| Fictional leads and sample figures | `lib/demo/seed.ts`, `lib/demo/analytics-sample.ts` |
+| CRM requests and field maps | `lib/crm/providers.ts` (shared), `lib/crm/deliver.ts` (server only) |
+| Screens | `components/admin/` |
 
 ## The hero film
 
@@ -43,4 +57,4 @@ Four frames are missing on purpose: the source has a white flash at frames 90 an
 
 ## GitHub Pages
 
-Every push to `main` publishes the site through `.github/workflows/pages.yml`. That copy is static, so the quote form cannot deliver enquiries and tells visitors so. For a working form, run the normal build (`npm run build`, `npm run start`) on a host that runs Node and fill in `.env.example`.
+Every push to `main` publishes the site through `.github/workflows/pages.yml`. That copy is static, so the quote form cannot deliver enquiries: it saves them in the visitor's own browser for the demo dashboard, and says so. For a working form, run the normal build (`npm run build`, `npm run start`) on a host that runs Node and fill in `.env.example`.

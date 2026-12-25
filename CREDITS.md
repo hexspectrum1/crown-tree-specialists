@@ -1,6 +1,6 @@
 # Media credits
 
-**Hero film and every `film-*` still or clip:** supplied by the client (`hero shot.mp4`).
+**Hero film and every `film-*` still or clip:** supplied by the client (`hero shot.mp4`). `film-before.jpg` and `film-after.jpg` are two unaltered frames of it.
 
 **Photography:** Unsplash, used under the [Unsplash License](https://unsplash.com/license) (free for commercial use, no attribution required).
 Files were taken from the photo pages below.

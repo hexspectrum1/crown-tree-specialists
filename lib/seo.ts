@@ -20,14 +20,15 @@ export function pageMeta(path: string, title: string, description: string): Meta
 
 const id = `${site.url}/#business`;
 
-/** schema.org has no TreeService type. HomeAndConstructionBusiness is the closest LocalBusiness subtype. No ratings: there are no real reviews yet. */
+/** Both types are LocalBusiness, and therefore Organization, subtypes. schema.org has no TreeService type. No ratings: there are no real reviews yet. */
 export const businessSchema = () => ({
   "@context": "https://schema.org",
-  "@type": "HomeAndConstructionBusiness",
+  "@type": ["HomeAndConstructionBusiness", "ProfessionalService"],
   "@id": id,
   name: site.name,
   description: "Tree removal, tree surgery, crown reduction, pruning, stump grinding and commercial tree care.",
-  url: site.url,
+  url: address("/"),
+  logo: `${site.url}/icon.svg`,
   image: `${site.url}/og.jpg`,
   telephone: site.phone,
   email: site.email,
@@ -39,15 +40,19 @@ export const businessSchema = () => ({
   ],
 });
 
+export const websiteSchema = () => ({
+  "@context": "https://schema.org", "@type": "WebSite", "@id": `${site.url}/#website`, url: address("/"), name: site.name, inLanguage: "en-GB", publisher: { "@id": id },
+});
+
 export const serviceSchema = (s: Service) => ({
   "@context": "https://schema.org",
   "@type": "Service",
   name: s.name,
   serviceType: s.name,
   description: s.seoDescription,
-  url: `${site.url}/services/${s.slug}`,
+  url: address(`/services/${s.slug}`),
   provider: { "@id": id },
-  areaServed: { "@type": "City", name: site.city },
+  areaServed: [site.city, ...site.areas].map((name) => ({ "@type": "Place", name })),
   ...(s.from && { offers: { "@type": "Offer", priceSpecification: { "@type": "PriceSpecification", minPrice: s.from, priceCurrency: "GBP" } } }),
 });
 
@@ -60,5 +65,5 @@ export const faqSchema = (faqs: Faq[]) => ({
 export const crumbs = (items: [string, string][]) => ({
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
-  itemListElement: items.map(([name, path], i) => ({ "@type": "ListItem", position: i + 1, name, item: `${site.url}${path}` })),
+  itemListElement: items.map(([name, path], i) => ({ "@type": "ListItem", position: i + 1, name, item: address(path) })),
 });

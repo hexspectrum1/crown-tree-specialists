@@ -1,15 +1,13 @@
-import type { PhotoKey } from "./photos";
-
 /** Illustrative demonstration prices. Edit here and every page updates. */
 export const prices = [
-  { service: "Small Tree Removal", from: 250, note: "Typically a tree up to around 5 metres with good access.", href: "/services/tree-removal", featured: true },
-  { service: "Medium Tree Removal", from: 450, note: "Roughly 5 to 12 metres, usually dismantled in sections.", href: "/services/tree-removal", featured: true },
-  { service: "Large Tree Removal", from: 1200, note: "Over about 12 metres, or where lifting equipment is needed.", href: "/services/tree-removal", featured: true },
-  { service: "Crown Reduction", from: 250, note: "Depends on species, spread and how much is being reduced.", href: "/services/crown-reduction", featured: true },
-  { service: "Tree Pruning", from: 180, note: "Formative, fruit and ornamental pruning.", href: "/services/tree-pruning", featured: false },
-  { service: "Stump Grinding", from: 120, note: "A single small stump. Several on one visit cost less each.", href: "/services/stump-grinding", featured: true },
-  { service: "Hedge Cutting", from: 85, note: "Based on length, height and how recently it was cut.", href: "/services/hedge-cutting", featured: false },
-  { service: "Emergency Tree Work", from: 250, note: "Attendance and making safe. Follow-up work is quoted separately.", href: "/services/emergency-tree-services", featured: false },
+  { id: "small-removal", category: "Removal", service: "Small Tree Removal", from: 250, note: "Typically a tree up to around 5 metres with good access.", href: "/services/tree-removal" },
+  { id: "medium-removal", category: "Removal", service: "Medium Tree Removal", from: 450, note: "Roughly 5 to 12 metres, usually dismantled in sections.", href: "/services/tree-removal" },
+  { id: "large-removal", category: "Removal", service: "Large Tree Removal", from: 1200, note: "Over about 12 metres, or where lifting equipment is needed.", href: "/services/tree-removal" },
+  { id: "crown-reduction", category: "Tree surgery", service: "Crown Reduction", from: 250, note: "Depends on species, spread and how much is being reduced.", href: "/services/crown-reduction" },
+  { id: "pruning", category: "Tree surgery", service: "Tree Pruning", from: 180, note: "Formative, fruit and ornamental pruning.", href: "/services/tree-pruning" },
+  { id: "stump", category: "Groundwork", service: "Stump Grinding", from: 120, note: "A single small stump. Several on one visit cost less each.", href: "/services/stump-grinding" },
+  { id: "hedge", category: "Hedges", service: "Hedge Cutting", from: 85, note: "Based on length, height and how recently it was cut.", href: "/services/hedge-cutting" },
+  { id: "emergency", category: "Emergency", service: "Emergency Tree Work", from: 250, note: "Attendance and making safe. Follow-up work is quoted separately.", href: "/services/emergency-tree-services" },
 ];
 
 export const priceDisclaimer =
@@ -32,16 +30,6 @@ export const process = [
   { title: "Final inspection", text: "We clear the site and walk it with you. The job is finished when you are happy with what you see." },
 ];
 
-export const reasons = [
-  { title: "Safety-focused operations", text: "Every job begins with an assessment of the tree, the site and the people around it. If conditions are wrong, we wait." },
-  { title: "Professional equipment", text: "Climbing, rigging, lifting, chipping and grinding equipment, matched to the tree and the ground it stands on." },
-  { title: "Experienced tree care professionals", text: "People who can read a tree, explain what they see and work calmly at height." },
-  { title: "Responsible waste management", text: "Branches become woodchip and timber is reused where it can be. Nothing is left for you to deal with." },
-  { title: "Residential and commercial", text: "From a single apple tree to a managed estate, with the same care over access and tidiness." },
-  { title: "Clear quotations", text: "Written, itemised and in plain English, including what is not included." },
-  { title: "Professional workmanship", text: "Correctly placed cuts, protected lawns and a garden that looks looked after when we leave." },
-];
-
 export type Faq = { q: string; a: string };
 export const faqs: Faq[] = [
   { q: "How much does tree removal cost?", a: "As a guide, small trees start from £250, medium trees from £450 and large trees from £1,200. Height, condition, access and nearby structures all affect the price, so we confirm a figure after seeing the tree or clear photographs of it." },
@@ -55,25 +43,7 @@ export const faqs: Faq[] = [
 
 /** Demonstration content. Replace with genuine, permissioned reviews before launch. */
 export const testimonials = [
-  { quote: "They explained exactly how the tree would come down, and then did it that way. The lawn looked untouched.", name: "Sample homeowner", detail: "Tree removal, Clifton" },
-  { quote: "I expected to lose the tree. They talked me into a reduction instead, and the kitchen is full of light.", name: "Sample homeowner", detail: "Crown reduction, Henleaze" },
-  { quote: "Clear paperwork, sensible hours and a site left cleaner than they found it. Easy to work with.", name: "Sample property manager", detail: "Commercial tree care, Bath" },
-];
-
-export const projectCategories = ["Tree Removal", "Tree Surgery", "Crown Reduction", "Stump Grinding", "Commercial Tree Work"] as const;
-export type ProjectCategory = (typeof projectCategories)[number];
-export type Project = { title: string; category: ProjectCategory; location: string; text: string; photo: PhotoKey; shape: "wide" | "tall" | "standard" };
-
-/** Sample portfolio. These describe typical jobs, not completed work for real clients. */
-export const projects: Project[] = [
-  { title: "A crane lift over the roofline", category: "Tree Removal", location: "Stoke Bishop, Bristol", text: "A mature tree too close to the house to fell. The trunk is lifted out in sections and set down on the lawn.", photo: "filmCrane", shape: "wide" },
-  { title: "Deadwood in a veteran crown", category: "Tree Surgery", location: "Leigh Woods", text: "Hazardous deadwood taken out by a climber, with sound growth and useful habitat left in place.", photo: "surgeonInOakChainsaw", shape: "tall" },
-  { title: "Winter pollards on a terrace", category: "Commercial Tree Work", location: "Redland, Bristol", text: "Street-side trees brought back to their pollard points in the dormant season, clear of windows and wires.", photo: "streetPollardBrickTerrace", shape: "standard" },
-  { title: "Two metres off, shape kept", category: "Crown Reduction", location: "Henleaze, Bristol", text: "Height and spread reduced to suitable growth points, bringing afternoon sun back to the garden.", photo: "crownCutBlueSky", shape: "tall" },
-  { title: "From stump to lawn", category: "Stump Grinding", location: "Westbury-on-Trym", text: "A broad stump ground below soil level and backfilled, ready for turf the following week.", photo: "filmStump", shape: "wide" },
-  { title: "Roped down between two gardens", category: "Tree Removal", location: "Southville, Bristol", text: "No drop zone and a shared boundary. Every limb is slung, lowered and guided out by hand.", photo: "filmRigging", shape: "standard" },
-  { title: "Canopy over the tiles", category: "Tree Surgery", location: "Long Ashton", text: "Long limbs cleared from a roof and gutters while the shade over the garden is kept.", photo: "canopyWorkAboveRoof", shape: "wide" },
-  { title: "Platform reduction by the road", category: "Crown Reduction", location: "Keynsham", text: "A tree unsuitable for climbing, reduced from an access platform with the footpath managed below.", photo: "platformTreeReduction", shape: "tall" },
-  { title: "Along the fence line", category: "Stump Grinding", location: "Portishead", text: "Old boundary stumps ground out through a side gate to make room for new planting.", photo: "stumpGrinderOperator", shape: "standard" },
-  { title: "Avenue maintenance, one visit", category: "Commercial Tree Work", location: "Bath", text: "A row of street trees pruned from a platform in a single managed closure.", photo: "cherryPickerRedBrick", shape: "standard" },
+  { id: "t1", quote: "They explained exactly how the tree would come down, and then did it that way. The lawn looked untouched.", name: "Sample homeowner", detail: "Tree removal, Clifton" },
+  { id: "t2", quote: "I expected to lose the tree. They talked me into a reduction instead, and the kitchen is full of light.", name: "Sample homeowner", detail: "Crown reduction, Henleaze" },
+  { id: "t3", quote: "Clear paperwork, sensible hours and a site left cleaner than they found it. Easy to work with.", name: "Sample property manager", detail: "Commercial tree care, Bath" },
 ];

@@ -3,20 +3,16 @@ import Link from "next/link";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { services } from "@/lib/services";
 import { legalNav, nav, site } from "@/lib/site";
+import { EmailLink, PhoneLink, Setting } from "@/lib/demo/live";
+import { SocialLinks } from "./social-links";
 import { Logo } from "./logo";
-
-const icons: Record<string, React.ReactNode> = {
-  Instagram: <g fill="none" stroke="currentColor" strokeWidth="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="16.8" cy="7.2" r="0.6" fill="currentColor" /></g>,
-  Facebook: <path fill="currentColor" d="M13.7 21v-8h2.7l.5-3.3h-3.2V7.6c0-1 .4-1.7 1.8-1.7H17V3.1C16.7 3 15.7 3 14.7 3c-2.6 0-4.3 1.5-4.3 4.300v2.400H7.600V13h2.800v8z" />,
-  LinkedIn: <path fill="currentColor" d="M4 9h3.600v11.500H4zM5.8 3.500a2 2 0 1 1 0 4.1 2 2 0 0 1 0-4.100zM10 9h3.400v1.600c.6-1 1.8-1.9 3.5-1.9 3.2 0 4.1 2 4.1 5v6.800h-3.600v-6.100c0-1.5-.2-2.8-1.8-2.8-1.7 0-2 1.3-2 2.700v6.200H10z" />,
-};
 
 const half = Math.ceil(services.length / 2);
 const service = (s: (typeof services)[number]) => ({ label: s.name, href: `/services/${s.slug}` });
 const columns = [
   { title: "Services", links: services.slice(0, half).map(service) },
   { title: "More services", links: services.slice(half).map(service) },
-  { title: "Company", links: [{ label: "Home", href: "/" }, ...nav.slice(1), { label: "Request a Quote", href: "/request-a-quote" }] },
+  { title: "Company", links: [{ label: "Home", href: "/" }, ...nav.slice(1), { label: "Service areas", href: "/service-areas" }, { label: "Request a Quote", href: "/request-a-quote" }] },
 ];
 
 const picture = (name: string) => ({
@@ -54,20 +50,13 @@ export function Footer() {
             </nav>
           ))}
           <ul className="flex items-center gap-3.5 max-xl:order-last max-lg:col-span-2 lg:max-xl:col-start-4 lg:max-xl:justify-end xl:self-center">
-            {site.social.map((s) => (
-              <li key={s.label}>
-                <a href={s.href} target="_blank" rel="noopener noreferrer" className="grid size-12 place-items-center rounded-full border-[1.5px] border-white transition-colors duration-300 hover:border-champagne hover:bg-champagne hover:text-ink">
-                  <svg viewBox="0 0 24 24" aria-hidden="true" className="size-5">{icons[s.label]}</svg>
-                  <span className="sr-only">{s.label}</span>
-                </a>
-              </li>
-            ))}
+            <SocialLinks />
           </ul>
           <address className="not-italic max-sm:col-span-2 lg:text-right [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-champagne">
-            <h2 className="font-display text-[1.6rem] leading-tight">{site.name}</h2>
-            <p className="mt-3 flex items-center gap-2.5 py-1 font-medium lg:flex-row-reverse"><MapPin aria-hidden="true" />{site.city}, {site.country}</p>
-            <p><a href={site.phoneHref} className="flex items-center gap-2.5 py-1 font-medium hover:text-champagne lg:flex-row-reverse"><Phone aria-hidden="true" />{site.phone}</a></p>
-            <p><a href={`mailto:${site.email}`} className="flex items-center gap-2.5 py-1 font-medium hover:text-champagne lg:flex-row-reverse"><Mail aria-hidden="true" /><span className="min-w-0 break-words">{site.email}</span></a></p>
+            <h2 className="font-display text-[1.6rem] leading-tight"><Setting name="name" /></h2>
+            <p className="mt-3 flex items-center gap-2.5 py-1 font-medium lg:flex-row-reverse"><MapPin aria-hidden="true" /><Setting name="city" />, {site.country}</p>
+            <p><PhoneLink className="flex items-center gap-2.5 py-1 font-medium hover:text-champagne lg:flex-row-reverse"><Phone aria-hidden="true" /></PhoneLink></p>
+            <p><EmailLink className="flex items-center gap-2.5 py-1 font-medium hover:text-champagne lg:flex-row-reverse"><Mail aria-hidden="true" /></EmailLink></p>
           </address>
         </div>
 
@@ -75,8 +64,9 @@ export function Footer() {
           <Link href="/" aria-label={`${site.name}, home`} className="self-start lg:self-center"><Logo /></Link>
           <ul className="flex flex-wrap gap-x-6 font-medium">
             {legalNav.map((n) => <li key={n.href}><Link href={n.href} className="inline-block py-1.5 hover:text-champagne">{n.label}</Link></li>)}
+            <li><Link href="/admin" prefetch={false} className="inline-block py-1.5 hover:text-champagne">Demo dashboard</Link></li>
           </ul>
-          <p className="text-white/80 lg:max-w-[27rem] lg:text-right">© {new Date().getFullYear()} {site.name}. Demonstration website: contact details, prices, projects and reviews are samples.</p>
+          <p className="text-white/80 lg:max-w-[30rem] lg:text-right lg:max-[1800px]:pr-14">© {new Date().getFullYear()} {site.name}. Demonstration website: contact details, prices, projects and reviews are samples.</p>
         </div>
       </div>
     </footer>

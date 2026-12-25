@@ -1,10 +1,11 @@
+import { configuredCrm, deliverToCrm } from "@/lib/crm/deliver";
 import { fields, validate, validatePhotos, type Field } from "@/lib/quote";
 
 export const runtime = "nodejs";
 
 /**
- * Receives a quotation request and delivers it by email (Resend) or webhook.
- * With neither configured it answers 503 "not_configured", so the form never claims a delivery that did not happen.
+ * Receives a quotation request and delivers it by email (Resend) or webhook, and to a CRM when one is set up.
+ * With none configured it answers 503 "not_configured", so the form never claims a delivery that did not happen.
  */
 export async function POST(req: Request) {
   // 5 photos of 8MB plus the text fields.
@@ -26,13 +27,14 @@ export async function POST(req: Request) {
 
   const { RESEND_API_KEY, QUOTE_TO_EMAIL, QUOTE_FROM_EMAIL, QUOTE_WEBHOOK_URL } = process.env;
   const canEmail = RESEND_API_KEY && QUOTE_TO_EMAIL && QUOTE_FROM_EMAIL;
-  if (!canEmail && !QUOTE_WEBHOOK_URL) return Response.json({ code: "not_configured" }, { status: 503 });
+  const crm = configuredCrm();
+  if (!canEmail && !QUOTE_WEBHOOK_URL && !crm) return Response.json({ code: "not_configured" }, { status: 503 });
 
   // Honeypot: people never see this field. Drop the message without telling the bot why.
   if (form.get("website")) return Response.json({ code: "rejected" }, { status: 400 });
 
   try {
-    let res: globalThis.Response;
+    let res: globalThis.Response | undefined;
     if (canEmail) {
       const attachments = await Promise.all(photos.map(async (p) => ({ filename: p.name.replace(/[^\w.-]+/g, "_"), content: Buffer.from(await p.arrayBuffer()).toString("base64") })));
       res = await fetch("https://api.resend.com/emails", {
@@ -48,13 +50,19 @@ export async function POST(req: Request) {
         }),
         signal: AbortSignal.timeout(25_000),
       });
-    } else {
+    } else if (QUOTE_WEBHOOK_URL) {
       const out = new FormData();
       fields.forEach((f) => out.set(f, values[f]));
       photos.forEach((p) => out.append("photos", p, p.name));
-      res = await fetch(QUOTE_WEBHOOK_URL!, { method: "POST", body: out, signal: AbortSignal.timeout(25_000) });
+      res = await fetch(QUOTE_WEBHOOK_URL, { method: "POST", body: out, signal: AbortSignal.timeout(25_000) });
     }
-    if (!res.ok) throw new Error(`Delivery responded ${res.status}`);
+    if (res && !res.ok) throw new Error(`Delivery responded ${res.status}`);
+    if (crm) {
+      const lead = { ...values, source: "Website form", status: "New" };
+      // Once the inbox has the enquiry, a CRM fault must not make the customer send it twice. Log it instead.
+      if (res) await deliverToCrm(crm, lead).catch((e) => console.error("CRM delivery failed:", e instanceof Error ? e.message : e));
+      else await deliverToCrm(crm, lead);
+    }
     return Response.json({ code: "sent" });
   } catch (err) {
     console.error("Quote delivery failed:", err instanceof Error ? err.message : err);

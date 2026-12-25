@@ -8,7 +8,7 @@
  */
 type Shot = { start: number; skip?: number; focal: number; cropX: number; weight: number };
 export const shots: Shot[] = [
-  { start: 0, focal: 1090, cropX: 685, weight: 1.3 },
+  { start: 0, focal: 1090, cropX: 685, weight: 2.3 },
   { start: 90, skip: 1, focal: 700, cropX: 355, weight: 1.1 },
   { start: 211, focal: 1080, cropX: 675, weight: 0.9 },
   { start: 300, skip: 1, focal: 1060, cropX: 655, weight: 1.15 },

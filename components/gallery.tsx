@@ -1,18 +1,22 @@
 "use client";
 import { useRef, useState } from "react";
-import { projectCategories, projects, type ProjectCategory } from "@/lib/content";
+import Link from "next/link";
+import { AnyImage } from "./any-image";
+import { Compare } from "./compare";
+import { useRecords } from "@/lib/demo/live";
+import { getProject, projectCategories, projects, type ProjectCategory } from "@/lib/projects";
 import { Flip, gsap, MOTION_OK, ScrollTrigger, useGSAP } from "@/lib/gsap";
-import { photos } from "@/lib/photos";
-import Image from "next/image";
 
 type Filter = "All work" | ProjectCategory;
 const spans = { wide: "lg:col-span-8", tall: "lg:col-span-4", standard: "lg:col-span-6" };
 const ratios = { wide: "aspect-[4/3] lg:aspect-auto lg:h-[36rem]", tall: "aspect-[4/5] lg:aspect-auto lg:h-[36rem]", standard: "aspect-[3/2]" };
 
 /** Rows of 12 columns: wide + tall, tall + wide, or two standards side by side. */
-const order = [0, 1, 3, 4, 2, 5, 6, 7, 8, 9].map((i) => projects[i]);
+const base = [0, 1, 3, 4, 2, 5, 6, 7, 8, 9].map((i) => projects[i]).map((p) => ({ ...p, id: p.slug, before: "", after: "" }));
 
 export function Gallery() {
+  const saved = useRecords("projects");
+  const order = (saved ?? base).map((p) => ({ ...p, shape: saved ? ("standard" as const) : getProject(p.id)!.shape }));
   const [filter, setFilter] = useState<Filter>("All work");
   const grid = useRef<HTMLUListElement>(null);
   const state = useRef<Flip.FlipState | null>(null);
@@ -48,24 +52,29 @@ export function Gallery() {
         {order.map((p) => {
           const show = filter === "All work" || p.category === filter;
           const shape = filter === "All work" ? p.shape : "standard";
-          const img = photos[p.photo];
-          return (
-            <li key={p.title} data-flip-id={p.photo} className={`group ${show ? "" : "hidden"} ${spans[shape]}`}>
-              <div className={`relative overflow-hidden rounded-3xl bg-mist/30 ${ratios[shape]}`}>
-                <Image src={img.src} alt={img.alt} fill quality={82} placeholder="blur" sizes="(max-width: 1023px) 92vw, 64vw" className="object-cover transition-transform duration-[1.4s] ease-crown group-hover:scale-[1.045]" style={{ objectPosition: img.position }} />
-                <span className="glass absolute left-4 top-4 !absolute rounded-full px-4 py-2 text-sm font-semibold">Sample project</span>
+          const page = getProject(p.id);
+          const card = (
+            <>
+              <div className={`relative overflow-hidden rounded-3xl bg-mist ${ratios[shape]}`}>
+                {p.before && p.after && !page ? <Compare before={p.before} after={p.after} className="absolute inset-0 size-full" /> : <AnyImage src={p.photo} sizes="(max-width: 1023px) 92vw, 64vw" className="transition-transform duration-[1.4s] ease-crown group-hover:scale-[1.04]" />}
               </div>
               <div className={`mt-5 grid gap-x-8 gap-y-2 sm:grid-cols-2 ${shape === "tall" ? "lg:grid-cols-1" : ""}`}>
                 <div>
-                  <h2 className="d3 text-ink">{p.title}</h2>
+                  <h2 className="d3 text-ink group-hover:text-slate">{p.title}</h2>
                   <p className="mt-1 text-[0.9375rem]">{p.category}, {p.location}</p>
                 </div>
                 <p className="text-[0.9375rem]">{p.text}</p>
               </div>
+            </>
+          );
+          return (
+            <li key={p.id} data-flip-id={p.id} className={`group ${show ? "" : "hidden"} ${spans[shape]}`}>
+              {page ? <Link href={`/our-work/${p.id}`} className="block">{card}</Link> : card}
             </li>
           );
         })}
       </ul>
+      {count === 0 && <p className="mt-10">No projects in this category yet.</p>}
     </>
   );
 }

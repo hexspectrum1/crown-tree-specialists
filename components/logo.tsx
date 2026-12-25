@@ -21,7 +21,7 @@ export function Logo() {
       <LogoMark className="h-9 w-auto shrink-0 text-champagne lg:h-10" />
       <span className="font-display text-[1.6rem] leading-none lg:text-[1.75rem]">Crown</span>
       <span aria-hidden="true" className="h-7 w-px bg-white/35" />
-      <span className="text-[0.75rem] font-medium leading-[1.25] lg:text-[0.8125rem]">Tree<br />Specialists</span>
+      <span className="text-[0.75rem] font-medium leading-[1.25] lg:text-[0.8125rem]">{" "}Tree <br />Specialists</span>
     </span>
   );
 }

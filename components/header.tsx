@@ -5,9 +5,11 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowUp, Menu, Phone, X } from "lucide-react";
 import { gsap, MOTION_OK, scroller } from "@/lib/gsap";
 import { nav, site } from "@/lib/site";
+import { EmailLink, PhoneLink, useSettings } from "@/lib/demo/live";
 import { Logo } from "./logo";
 
 export function Header() {
+  const { phone } = useSettings();
   const pathname = usePathname().replace(/(.)\/$/, "$1");
   const [solid, setSolid] = useState(false);
   const [hidden, setHidden] = useState(false);
@@ -91,7 +93,7 @@ export function Header() {
   return (
     <>
       <header
-        className={`on-dark fixed inset-x-0 top-0 z-50 px-3 pt-3 text-white transition-transform duration-500 ease-crown focus-within:translate-y-0 lg:px-6 lg:pt-5 ${hidden && !open ? "-translate-y-[130%]" : ""}`}
+        className={`on-dark fixed inset-x-0 top-0 z-50 px-3 pt-3 text-white transition-transform duration-500 ease-crown focus-within:translate-y-0 lg:px-6 lg:pt-5 ${hidden && !open ? "-translate-y-[170%]" : ""}`}
       >
         <div className={`glass mx-auto flex h-16 max-w-[88rem] items-center justify-between rounded-full pl-5 pr-2 transition-colors duration-500 lg:h-[4.5rem] lg:pl-7 lg:pr-3 ${solid ? "[--tint:0.88]" : "[--tint:0.62]"}`}>
           <Link href="/" aria-label={`${site.name}, home`}><Logo /></Link>
@@ -146,8 +148,8 @@ export function Header() {
           <div data-item className="grid gap-5">
             <Link href="/request-a-quote" className="btn btn-main">Request a free quote</Link>
             <div className="flex flex-wrap justify-between gap-x-6 gap-y-1">
-              <a href={site.phoneHref} className="py-2">{site.phone}</a>
-              <a href={`mailto:${site.email}`} className="break-all py-2">{site.email}</a>
+              <PhoneLink className="py-2" />
+              <EmailLink className="break-all py-2" />
             </div>
           </div>
         </div>
@@ -169,7 +171,7 @@ export function Header() {
         inert={!dock || pathname === "/request-a-quote"}
         className={`glass on-dark !fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-40 grid grid-cols-[auto_1fr] items-center gap-1 rounded-full p-1.5 transition-transform duration-500 ease-crown [--tint:0.88] lg:hidden ${dock && pathname !== "/request-a-quote" ? "" : "translate-y-[200%]"}`}
       >
-        <a href={site.phoneHref} className="flex min-h-12 items-center gap-2.5 px-6 font-semibold">
+        <a href={`tel:${phone.replace(/[^\d+]/g, "")}`} className="flex min-h-12 items-center gap-2.5 px-6 font-semibold">
           <Phone aria-hidden="true" strokeWidth={1.6} className="size-[1.1rem]" />Call
         </a>
         <Link href="/request-a-quote" className="btn btn-main !min-h-12 !px-4 !py-2">Request a free quote</Link>

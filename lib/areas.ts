@@ -1,0 +1,7 @@
+/** Areas grouped by the council that handles tree protection there, because that is what changes for the customer. */
+export const areaGroups = [
+  { council: "Bristol City Council", places: ["Clifton", "Redland", "Henleaze", "Westbury-on-Trym", "Stoke Bishop", "Southville"], text: "Terraces, tight side passages and mature street trees. Large parts of Clifton and Redland are in conservation areas, so we check for notice periods first. Expect more climbing and lowering here, and more care over parking and access.", services: ["crown-reduction", "tree-surgery", "tree-removal"] },
+  { council: "North Somerset Council", places: ["Long Ashton", "Portishead"], text: "Bigger plots, field boundaries and, towards the coast, trees shaped by salt wind. Crown lifting, hedge reduction and storm damage are common requests on this side of the city.", services: ["hedge-cutting", "crown-lifting", "emergency-tree-services"] },
+  { council: "Bath & North East Somerset Council", places: ["Keynsham", "Bath"], text: "Steep gardens and long views. Much of Bath is a conservation area, so allow time for the council before any pruning or removal is booked.", services: ["crown-thinning", "tree-surgery", "stump-grinding"] },
+  { council: "South Gloucestershire Council", places: ["Thornbury", "Chipping Sodbury"], text: "Market towns, village greens and working farms. Easier access often means straight felling is possible, and the whole job can be chipped and cleared in one visit.", services: ["tree-felling", "commercial-tree-services", "stump-grinding"] },
+];

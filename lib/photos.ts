@@ -33,6 +33,8 @@ import filmLowering from "@/public/images/film-lowering.jpg";
 import filmChipper from "@/public/images/film-chipper.jpg";
 import filmStump from "@/public/images/film-stump.jpg";
 import filmRestored from "@/public/images/film-restored.jpg";
+import filmBefore from "@/public/images/film-before.jpg";
+import filmAfter from "@/public/images/film-after.jpg";
 
 export type Photo = { src: StaticImageData; alt: string; position: string };
 
@@ -72,6 +74,9 @@ export const photos = {
   filmChipper: { src: filmChipper, alt: "Crew feeding branches into a wood chipper in a driveway", position: "42% 60%" },
   filmStump: { src: filmStump, alt: "Stump grinder cutting into a large stump on a lawn", position: "50% 55%" },
   filmRestored: { src: filmRestored, alt: "Aerial view of a garden after the tree has been removed", position: "60% 55%" },
+  filmBefore: { src: filmBefore, alt: "Garden from above during a removal: bare trunk, cut branches and a crane beside the house", position: "60% 55%" },
+  filmAfter: { src: filmAfter, alt: "The same garden from above once the tree is gone: clear lawn and a level circle of soil", position: "60% 55%" },
 } satisfies Record<string, Photo>;
 
 export type PhotoKey = keyof typeof photos;
+export const isPhoto = (k: string): k is PhotoKey => k in photos;

@@ -51,7 +51,7 @@ export const services: Service[] = [
     ],
     related: ["tree-felling", "stump-grinding", "emergency-tree-services"],
     from: 250,
-    seoTitle: "Tree Removal in Bristol",
+    seoTitle: "Tree Removal Bristol",
     seoDescription: "Controlled tree removal in Bristol and nearby areas, including sectional dismantling close to buildings. Waste cleared, stump grinding available. Free quotations.",
   },
   {
@@ -80,7 +80,7 @@ export const services: Service[] = [
     ],
     related: ["tree-removal", "stump-grinding", "commercial-tree-services"],
     from: 250,
-    seoTitle: "Tree Felling in Bristol and Bath",
+    seoTitle: "Tree Felling Bristol and Bath",
     seoDescription: "Directional tree felling for gardens, paddocks and open sites around Bristol and Bath. Permission checks, clearance and timber processing included.",
   },
   {
@@ -111,7 +111,7 @@ export const services: Service[] = [
     ],
     related: ["crown-reduction", "crown-thinning", "tree-pruning"],
     from: 180,
-    seoTitle: "Tree Surgery in Bristol",
+    seoTitle: "Tree Surgery Bristol",
     seoDescription: "Careful tree surgery in Bristol: deadwood removal, crown work and pruning planned with reference to BS 3998 recommendations. Free quotations.",
   },
   {
@@ -140,7 +140,7 @@ export const services: Service[] = [
     ],
     related: ["crown-thinning", "crown-lifting", "tree-surgery"],
     from: 250,
-    seoTitle: "Crown Reduction in Bristol",
+    seoTitle: "Crown Reduction Bristol",
     seoDescription: "Crown reduction that keeps a tree's natural shape. More light and less wind load, specified in metres. Serving Bristol, Bath and nearby villages.",
   },
   {
@@ -255,7 +255,7 @@ export const services: Service[] = [
     ],
     related: ["tree-removal", "tree-felling", "hedge-cutting"],
     from: 120,
-    seoTitle: "Stump Grinding in Bristol",
+    seoTitle: "Stump Grinding Bristol",
     seoDescription: "Stump grinding in Bristol from £120. Stumps ground below soil level with narrow-access options, ready for turf, planting or paving.",
   },
   {
@@ -285,7 +285,7 @@ export const services: Service[] = [
     ],
     related: ["tree-removal", "tree-surgery", "commercial-tree-services"],
     from: 250,
-    seoTitle: "Emergency Tree Services in Bristol",
+    seoTitle: "Emergency Tree Removal Bristol",
     seoDescription: "Fallen tree or dangerous limb in Bristol? Call for emergency tree work. We make the site safe first, then plan the clean-up. From £250.",
   },
   {
@@ -342,17 +342,11 @@ export const services: Service[] = [
     ],
     related: ["tree-pruning", "crown-lifting", "commercial-tree-services"],
     from: 85,
-    seoTitle: "Hedge Cutting in Bristol",
+    seoTitle: "Hedge Cutting Bristol",
     seoDescription: "Hedge cutting, trimming and height reduction in Bristol from £85. Nest checks before every cut and all clippings removed.",
   },
 ];
 
 export const getService = (slug: string) => services.find((s) => s.slug === slug);
-
-/** The ten services shown on the homepage, in order. */
-export const homeServices = [
-  "tree-removal", "tree-felling", "tree-surgery", "crown-reduction", "crown-thinning",
-  "crown-lifting", "tree-pruning", "stump-grinding", "emergency-tree-services", "commercial-tree-services",
-].map((slug) => getService(slug)!);
 
 export const gbp = (n: number) => `£${n.toLocaleString("en-GB")}`;
