@@ -1,0 +1,10 @@
+node_modules
+.next
+.env*
+!.env.example
+*.tsbuildinfo
+next-env.d.ts
+out
+.claude
+# The original master film stays on your computer. The site uses the versions in public.
+hero shot.mp4
